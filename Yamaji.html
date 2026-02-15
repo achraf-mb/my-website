@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkHub Pro | Instant Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* ألوان عميقة وواضحة جداً */
+            --bg-gradient: linear-gradient(135deg, #020617 0%, #1e3a8a 50%, #581c87 100%);
+            --glass-color: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --accent-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--glass-color);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 2.5rem;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            border: 1.5px solid var(--glass-border);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-weight: 600; font-size: 1.9rem; margin-bottom: 8px; text-shadow: var(--accent-glow); }
+        p { font-size: 0.85rem; opacity: 0.6; margin-bottom: 30px; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #818cf8;
+            box-shadow: 0 0 10px rgba(129, 140, 248, 0.2);
+        }
+
+        /* أزرار الدمعة الزجاجية المنسابة */
+        .btn-teardrop {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            /* تصميم قطرة الماء */
+            border-radius: 40px 4px 40px 40px; 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-teardrop:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: white;
+        }
+
+        .link-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+        }
+
+        .link-card a {
+            color: #818cf8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .toggle-link {
+            display: block;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+        .toggle-link:hover { opacity: 1; text-decoration: underline; }
+
+        .hidden { display: none; }
+
+        .public-url-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(129, 140, 248, 0.1);
+            border-radius: 15px;
+            border: 1px dashed rgba(129, 140, 248, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="signup-box" class="container">
+        <h1>Create Account</h1>
+        <p>Start your professional profile instantly</p>
+        <input type="text" id="reg-user" placeholder="Choose Username">
+        <input type="password" id="reg-pass" placeholder="Create Password">
+        <button class="btn-teardrop" onclick="registerAndLogin()">Sign Up & Enter</button>
+        <span class="toggle-link" onclick="toggleView('login-box')">Already a member? Login</span>
+    </div>
+
+    <div id="login-box" class="container hidden">
+        <h1>Login</h1>
+        <p>Access your professional dashboard</p>
+        <input type="text" id="login-user" placeholder="Username">
+        <input type="password" id="login-pass" placeholder="Password">
+        <button class="btn-teardrop" onclick="manualLogin()">Login Now</button>
+        <span class="toggle-link" onclick="toggleView('signup-box')">Don't have an account? Sign Up</span>
+    </div>
+
+    <div id="dashboard-box" class="container hidden">
+        <h1>Dashboard</h1>
+        <p>Logged in as: <strong id="user-display" style="color:#818cf8"></strong></p>
+        
+        <input type="text" id="platform" placeholder="Platform (e.g. TikTok)">
+        <input type="text" id="url" placeholder="URL (https://...)">
+        <button class="btn-teardrop" onclick="addLink()" style="background: rgba(99, 102, 241, 0.2); border-radius: 4px 40px 40px 40px;">+ Add Link</button>
+
+        <div id="links-list" style="margin-top: 25px;"></div>
+
+        <div class="public-url-box">
+            <small style="opacity:0.6">Your shareable link:</small><br>
+            <strong id="link-text" style="color:#4ade80"></strong>
+        </div>
+
+        <button class="btn-teardrop" onclick="location.reload()" style="background: rgba(239, 68, 68, 0.15); margin-top: 30px; border-radius: 20px;">Logout</button>
+    </div>
+
+    <script>
+        // دالة التنقل بين الواجهات
+        function toggleView(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        let activeUser = null;
+
+        // ميزة الإنشاء والدخول التلقائي فوراً
+        function registerAndLogin() {
+            const user = document.getElementById('reg-user').value.trim().toLowerCase();
+            const pass = document.getElementById('reg-pass').value.trim();
+
+            if (!user || !pass) {
+                alert("Please fill in all details");
+                return;
+            }
+
+            let db = JSON.parse(localStorage.getItem('linkhub_db')) || {};
+
+            if (db[user]) {
+                alert("This username is already taken. Choose another.");
+            } else {
+                // حفظ الحساب الجديد
+                db[user] = { password: pass, links: [] };
+                localStorage.setItem('linkhub_db', JSON.stringify(db));
+                
+                // الدخول التلقائي فوراً
+                enterDashboard(user);
+            }
+        }
+
+        // الدخول اليدوي لمن لديه حساب سابق
+        function manualLogin() {
+            const user = document.getElementById('login-user').value.trim().toLowerCase();
+            const pass = document.getElementById('login-pass').value.trim();
+            let db = JSON.parse(localStorage.getItem('linkhub_db')) || {};
+
+            if (db[user] && db[user].password === pass) {
+                enterDashboard(user);
+            } else {
+                alert("Wrong username or password");
+            }
+        }
+
+        // دالة موحدة لدخول لوحة التحكم
+        function enterDashboard(user) {
+            activeUser = user;
+            toggleView('dashboard-box');
+            document.getElementById('user-display').innerText = "@" + user;
+            document.getElementById('link-text').innerText = "linkhub.io/" + user;
+            renderLinks();
+        }
+
+        function addLink() {
+            const name = document.getElementById('platform').value;
+            const url = document.getElementById('url').value;
+            if (name && url) {
+                let db = JSON.parse(localStorage.getItem('linkhub_db'));
+                db[activeUser].links.push({ name, url });
+                localStorage.setItem('linkhub_db', JSON.stringify(db));
+                renderLinks();
+                document.getElementById('platform').value = '';
+                document.getElementById('url').value = '';
+            }
+        }
+
+        function renderLinks() {
+            const list = document.getElementById('links-list');
+            list.innerHTML = '';
+            let db = JSON.parse(localStorage.getItem('linkhub_db'));
+            db[activeUser].links.forEach(l => {
+                list.innerHTML += `
+                    <div class="link-card">
+                        <span>${l.name}</span>
+                        <a href="${l.url}" target="_blank">View Link</a>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
